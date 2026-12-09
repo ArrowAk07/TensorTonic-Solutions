@@ -1,17 +1,13 @@
 import numpy as np
 
-def matrix_transpose(A: list) -> np.ndarray:
+def matrix_transpose(A):
     """
-    Returns the transposed matrix as a NumPy array.
+    Return the transpose of matrix A (swap rows and columns).
     """
-    rows = len(A)
-    cols = len(A[0])
-    
-    # Initialize an empty M x N array
-    result = np.empty((cols, rows), dtype=type(A[0][0]))
-    
-    for i in range(rows):
-        for j in range(cols):
-            result[j, i] = A[i][j]
-            
-    return result
+    A = np.asarray(A)
+    n, m = A.shape
+    T = np.zeros((m, n), dtype=A.dtype)
+    for i in range(n):
+        for j in range(m):
+            T[j, i] = A[i, j]
+    return T
